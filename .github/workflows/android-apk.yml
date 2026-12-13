@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ""
       - name: Install SDK
         run: |
           yes | sdkmanager --licenses
