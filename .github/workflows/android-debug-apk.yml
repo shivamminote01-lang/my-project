@@ -1,13 +1,19 @@
-name: Android Debug APK
+name: AI Mega Movie Studio APK
 on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,16 +21,20 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: ""
-      - uses: gradle/actions/setup-gradle@v4
       - name: Install Android SDK
-        run: sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
-      - name: Build APK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Install dependencies and sync
         run: |
           npm ci
           npx cap sync android
+      - name: Build APK
+        run: |
+          chmod +x android/gradlew
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: AI-Mega-Movie-Studio-debug-APK
+          name: AI-Mega-Movie-Studio-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
