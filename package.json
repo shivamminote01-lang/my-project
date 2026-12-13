@@ -1,0 +1,22 @@
+{
+  "name": "ai-mega-movie-studio",
+  "version": "4.0.0-all-18-sections-integrated",
+  "description": "AI Mega Movie Studio integrating all 18 sections, story-to-movie workflow, character consistency, locations, environment, 17 emotions, per-scene dialogue/camera/action/background/voice, timeline editor, FFmpeg MP4 export, auto-save/resume/retry, Termux compatibility, and zero fake AI or fake success",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "termux:start": "HOST=0.0.0.0 PORT=3000 node server.js",
+    "audit": "node -e \"const cfg=require('./modules.config.json');const {auditAllModules}=require('./services/strictModuleGuard');auditAllModules(cfg).then(r=>console.log(JSON.stringify(r,null,2)))\"",
+    "test": "node --test test/all18SectionsIntegration.test.js",
+    "termux:check": "sh termux-check.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

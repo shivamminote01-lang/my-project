@@ -1,0 +1,289 @@
+{
+  "appName": "AI Mega Movie Studio",
+  "version": "4.0.0-all-18-sections-integrated",
+  "mockGenerationAllowed": false,
+  "allowSimulatedMedia": false,
+  "fakeSuccessAllowed": false,
+  "prioritizeOpenSourceFree": true,
+  "defaultModelCategory": "open_source_free",
+  "globalAllowPaidApis": false,
+  "supportedAuthModes": [
+    "none",
+    "api_key",
+    "bearer"
+  ],
+  "emotions17": [
+    "neutral",
+    "joy",
+    "sadness",
+    "anger",
+    "fear",
+    "surprise",
+    "disgust",
+    "anticipation",
+    "trust",
+    "determination",
+    "hope",
+    "nostalgia",
+    "anxiety",
+    "awe",
+    "compassion",
+    "sarcasm",
+    "triumph"
+  ],
+  "cameraAngles": [
+    "Wide Establishing Shot",
+    "Medium Shot",
+    "Close-Up",
+    "Extreme Close-Up",
+    "Over-the-Shoulder (OTS)",
+    "Low Angle",
+    "High Angle",
+    "Tracking / Dolly Shot",
+    "POV Shot"
+  ],
+  "sections18": [
+    {
+      "id": 1,
+      "key": "project_setup",
+      "name": "1. Project Setup & Metadata",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 2,
+      "key": "story_premise",
+      "name": "2. Story Premise & Logline",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 3,
+      "key": "character_consistency",
+      "name": "3. Character Consistency Bible",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 4,
+      "key": "location_bible",
+      "name": "4. Location & Set Bible",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 5,
+      "key": "environment_atmosphere",
+      "name": "5. Environment, Weather & Lighting",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 6,
+      "key": "emotion_17_engine",
+      "name": "6. 17 Emotions Mapping Engine",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 7,
+      "key": "script_writer",
+      "name": "7. Script & Scene Breakdown",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 8,
+      "key": "storyboard_planner",
+      "name": "8. Storyboard & Shot Planner",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 9,
+      "key": "dialogue_director",
+      "name": "9. Scene Dialogue & Delivery",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 10,
+      "key": "camera_angle_director",
+      "name": "10. Camera Angle & Movement",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 11,
+      "key": "action_choreography",
+      "name": "11. Scene Action & Blocking",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 12,
+      "key": "background_ambience",
+      "name": "12. Background & Ambience Design",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 13,
+      "key": "voice_direction",
+      "name": "13. Voice & Hindi TTS Direction",
+      "status": "WORKING_REAL_WITH_EXTERNAL_TTS_NOT_CONFIGURED"
+    },
+    {
+      "id": 14,
+      "key": "ai_media_connections",
+      "name": "14. Image / Image-to-Video / Video AI Links",
+      "status": "REQUIRES_EXTERNAL_AI_NOT_CONFIGURED"
+    },
+    {
+      "id": 15,
+      "key": "timeline_editor",
+      "name": "15. Multi-Scene Timeline Editor",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 16,
+      "name": "16. Auto-Save, Resume & Scene Retry",
+      "key": "autosave_resume_retry",
+      "status": "WORKING_REAL"
+    },
+    {
+      "id": 17,
+      "key": "ffmpeg_mp4_export",
+      "name": "17. FFmpeg Real MP4 Exporter",
+      "status": "WORKING_REAL_REQUIRES_FFMPEG_AND_MEDIA"
+    },
+    {
+      "id": 18,
+      "key": "termux_diagnostics",
+      "name": "18. Android Termux & Integration Diagnostics",
+      "status": "WORKING_REAL"
+    }
+  ],
+  "modules": {
+    "script_storyboard": {
+      "id": "script_storyboard",
+      "label": "Script & Storyboard",
+      "hindiLabel": "स्क्रिप्ट और स्टोरीबोर्ड",
+      "executionMode": "local_real_project_data",
+      "completeness": "WORKING_REAL",
+      "completenessLabel": "वास्तविक रूप से कार्यशील (Story -> Scenes, Characters, Locations, 17 Emotions, Camera, Action, Background, Voice)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "SCRIPT_STUDIO_API_ENDPOINT",
+        "healthPath": "SCRIPT_STUDIO_HEALTH_PATH",
+        "generatePath": "SCRIPT_STUDIO_GENERATE_PATH",
+        "authMode": "SCRIPT_STUDIO_AUTH_MODE",
+        "apiKey": "SCRIPT_STUDIO_API_KEY",
+        "bearerToken": "SCRIPT_STUDIO_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/studio/storyboard",
+      "preservesExistingFeatures": true
+    },
+    "timeline_editor": {
+      "id": "timeline_editor",
+      "label": "Timeline Editor & FFmpeg Export",
+      "hindiLabel": "टाइमलाइन एडिटर और FFmpeg MP4 एक्सपोर्ट",
+      "executionMode": "local_real_project_data",
+      "completeness": "WORKING_REAL",
+      "completenessLabel": "वास्तविक रूप से कार्यशील (All Scenes Timeline Assembly, Auto-Save, Resume, Retry & FFmpeg MP4)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "TIMELINE_ENGINE_API_ENDPOINT",
+        "healthPath": "TIMELINE_ENGINE_HEALTH_PATH",
+        "generatePath": "TIMELINE_ENGINE_GENERATE_PATH",
+        "authMode": "TIMELINE_ENGINE_AUTH_MODE",
+        "apiKey": "TIMELINE_ENGINE_API_KEY",
+        "bearerToken": "TIMELINE_ENGINE_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/timeline/render",
+      "preservesExistingFeatures": true
+    },
+    "video_generation": {
+      "id": "video_generation",
+      "label": "Video Generation",
+      "hindiLabel": "वीडियो जनरेशन (बाहरी Open-Source मॉडल)",
+      "executionMode": "open_source_model_endpoint",
+      "completeness": "REQUIRES_EXTERNAL_AI_NOT_CONFIGURED",
+      "completenessLabel": "बाहरी AI मॉडल उपलब्ध नहीं — NOT CONFIGURED (कोई नकली AI जनरेशन नहीं)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "VIDEO_GEN_API_ENDPOINT",
+        "healthPath": "VIDEO_GEN_HEALTH_PATH",
+        "generatePath": "VIDEO_GEN_GENERATE_PATH",
+        "authMode": "VIDEO_GEN_AUTH_MODE",
+        "apiKey": "VIDEO_GEN_API_KEY",
+        "bearerToken": "VIDEO_GEN_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/video/generate",
+      "preservesExistingFeatures": true
+    },
+    "image_to_video": {
+      "id": "image_to_video",
+      "label": "Image-to-Video",
+      "hindiLabel": "इमेज-टू-वीडियो (बाहरी Open-Source मॉडल)",
+      "executionMode": "open_source_model_endpoint",
+      "completeness": "REQUIRES_EXTERNAL_AI_NOT_CONFIGURED",
+      "completenessLabel": "बाहरी AI मॉडल उपलब्ध नहीं — NOT CONFIGURED (कोई नकली AI जनरेशन नहीं)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "IMAGE_TO_VIDEO_API_ENDPOINT",
+        "healthPath": "IMAGE_TO_VIDEO_HEALTH_PATH",
+        "generatePath": "IMAGE_TO_VIDEO_GENERATE_PATH",
+        "authMode": "IMAGE_TO_VIDEO_AUTH_MODE",
+        "apiKey": "IMAGE_TO_VIDEO_API_KEY",
+        "bearerToken": "IMAGE_TO_VIDEO_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/video/image-to-video",
+      "preservesExistingFeatures": true
+    },
+    "image_generation": {
+      "id": "image_generation",
+      "label": "Image Generation",
+      "hindiLabel": "इमेज जनरेशन (बाहरी Open-Source मॉडल)",
+      "executionMode": "open_source_model_endpoint",
+      "completeness": "REQUIRES_EXTERNAL_AI_NOT_CONFIGURED",
+      "completenessLabel": "बाहरी AI मॉडल उपलब्ध नहीं — NOT CONFIGURED (कोई नकली AI जनरेशन नहीं)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "IMAGE_GEN_API_ENDPOINT",
+        "healthPath": "IMAGE_GEN_HEALTH_PATH",
+        "generatePath": "IMAGE_GEN_GENERATE_PATH",
+        "authMode": "IMAGE_GEN_AUTH_MODE",
+        "apiKey": "IMAGE_GEN_API_KEY",
+        "bearerToken": "IMAGE_GEN_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/images/generate",
+      "preservesExistingFeatures": true
+    },
+    "hindi_tts": {
+      "id": "hindi_tts",
+      "label": "Hindi TTS",
+      "hindiLabel": "हिंदी TTS (बाहरी Open-Source मॉडल)",
+      "executionMode": "open_source_model_endpoint",
+      "completeness": "REQUIRES_EXTERNAL_AI_NOT_CONFIGURED",
+      "completenessLabel": "बाहरी AI मॉडल उपलब्ध नहीं — NOT CONFIGURED (कोई नकली AI जनरेशन नहीं)",
+      "modelCategoryDefault": "open_source_free",
+      "preferOpenSourceFree": true,
+      "allowPaidDefault": false,
+      "env": {
+        "endpoint": "HINDI_TTS_API_ENDPOINT",
+        "healthPath": "HINDI_TTS_HEALTH_PATH",
+        "generatePath": "HINDI_TTS_GENERATE_PATH",
+        "authMode": "HINDI_TTS_AUTH_MODE",
+        "apiKey": "HINDI_TTS_API_KEY",
+        "bearerToken": "HINDI_TTS_BEARER_TOKEN"
+      },
+      "defaultHealthPath": "/health",
+      "defaultGeneratePath": "/v1/tts/hindi",
+      "preservesExistingFeatures": true
+    }
+  }
+}

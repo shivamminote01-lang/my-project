@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Mega Movie Studio — All 18 Sections Integrated</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131924;
+      --card-2: #1a2232;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #273247;
+      --not-configured: #f59e0b;
+      --connected: #38bdf8;
+      --error: #ef4444;
+      --ready: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 16px 24px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .bar { background: #0f1520; border-bottom: 1px solid var(--border); padding: 10px 24px; font-size: 0.85rem; color: #cbd5e1; }
+    main { max-width: 1320px; margin: 20px auto; padding: 0 18px 60px; display: grid; gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; border: 1px solid currentColor; }
+    .badge-NOT_CONFIGURED { color: var(--not-configured); background: rgba(245, 158, 11, 0.14); }
+    .badge-CONNECTED { color: var(--connected); background: rgba(56, 189, 248, 0.14); }
+    .badge-ERROR { color: var(--error); background: rgba(239, 68, 68, 0.14); }
+    .badge-READY { color: var(--ready); background: rgba(34, 197, 94, 0.14); }
+    label { font-size: 0.79rem; color: var(--muted); display: block; margin-bottom: 3px; }
+    input, select, textarea, button { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); padding: 8px 10px; font-size: 0.86rem; }
+    button { cursor: pointer; background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+    button.secondary { background: var(--card-2); border-color: var(--border); }
+    button.danger { background: #7f1d1d; border-color: #ef4444; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 0.83rem; }
+    .item { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.84rem; display: grid; gap: 6px; }
+    pre { background: #080b10; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.78rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0;font-size:1.25rem;">AI Mega Movie Studio</h1>
+      <div class="muted">सभी 18 Sections एकीकृत • Story-to-Movie Workflow • 17 Emotions • Scene Director • Timeline • FFmpeg MP4 • Auto-Save/Resume/Retry</div>
+    </div>
+    <div class="btn-row" style="width:auto;">
+      <button class="secondary" onclick="manualAutoSave()">Auto-Save</button>
+      <button class="secondary" onclick="resumeWorkflow()">Resume</button>
+      <button class="secondary" onclick="refreshState()">Sync All</button>
+    </div>
+  </header>
+
+  <div id="statusBar" class="bar">स्थिति लोड हो रही है...</div>
+
+  <main>
+    <!-- Sections 1-6: Story, Character Consistency, Location, Environment, 17 Emotions & Automatic Workflow -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="top-row">
+          <strong>Story -> Movie स्वचालित वर्कफ़्लो (Sections 1–6)</strong>
+          <span class="badge badge-READY">AUTO WORKFLOW</span>
+        </div>
+        <div>
+          <label>फ़िल्म / कहानी शीर्षक</label>
+          <input id="storyTitle" type="text" placeholder="कहानी का शीर्षक" />
+        </div>
+        <div>
+          <label>कहानी / स्क्रिप्ट (Story)</label>
+          <textarea id="storyRaw" rows="4" placeholder="कहानी के वाक्य या पैराग्राफ लिखें..."></textarea>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label>समय (Time of Day)</label>
+            <input id="envTime" type="text" placeholder="day / night / sunset" />
+          </div>
+          <div>
+            <label>मौसम (Weather)</label>
+            <input id="envWeather" type="text" placeholder="clear / rain / mist" />
+          </div>
+          <div>
+            <label>प्रकाश (Lighting Mood)</label>
+            <input id="envLighting" type="text" placeholder="dramatic / warm / natural" />
+          </div>
+        </div>
+        <button onclick="runAutoWorkflow()">Story से Movie वर्कफ़्लो चलाएं</button>
+        <div id="workflowMsg" class="muted"></div>
+      </div>
+
+      <div class="card">
+        <div class="top-row">
+          <strong>Character Consistency & Location Bible</strong>
+          <span class="badge badge-READY">CONNECTED</span>
+        </div>
+        <div class="grid-2">
+          <div class="item">
+            <strong>पात्र जोड़ें (Character Consistency)</strong>
+            <input id="charName" type="text" placeholder="पात्र का नाम" />
+            <input id="charAppear" type="text" placeholder="चेहरा / रूप (Appearance Lock)" />
+            <input id="charWardrobe" type="text" placeholder="पोशाक (Wardrobe Lock)" />
+            <button class="secondary" onclick="addChar()">पात्र जोड़ें</button>
+          </div>
+          <div class="item">
+            <strong>स्थान जोड़ें (Location)</strong>
+            <input id="locName" type="text" placeholder="स्थान का नाम" />
+            <input id="locDesc" type="text" placeholder="स्थान का विवरण" />
+            <button class="secondary" onclick="addLoc()">स्थान जोड़ें</button>
+          </div>
+        </div>
+        <div id="bibleSummary" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- Sections 7-13 & 16: Per-Scene Dialogue, Camera Angle, Action, Background, Voice, 17 Emotions, Retry -->
+    <section class="card">
+      <div class="top-row">
+        <strong>प्रत्येक Scene: Dialogue, Camera Angle, Action, Background, Voice, 17 Emotions व Retry</strong>
+        <span id="scenesBadge" class="badge badge-CONNECTED">0 SCENES</span>
+      </div>
+      <div id="scenesContainer" class="grid-2"></div>
+    </section>
+
+    <!-- Sections 15 & 17: Timeline Editor (Assembled Scenes + Clips + Audio + Text) & FFmpeg MP4 Export -->
+    <section class="card">
+      <div class="top-row">
+        <strong>Timeline Editor और FFmpeg वास्तविक MP4 Export</strong>
+        <span id="ffmpegBadge" class="badge badge-NOT_CONFIGURED">FFMPEG CHECK</span>
+      </div>
+      <div id="timelineOverview" class="muted"></div>
+      <div class="grid-3">
+        <div class="item">
+          <strong>Video Clip जोड़ें</strong>
+          <input id="clipLabel" type="text" placeholder="Clip Label" />
+          <input id="clipPath" type="text" placeholder="/path/to/clip.mp4" />
+          <button class="secondary" onclick="addClip()">Add Video Clip</button>
+        </div>
+        <div class="item">
+          <strong>Audio / Voice Track जोड़ें</strong>
+          <input id="audioLabel" type="text" placeholder="Audio / Hindi Voice Label" />
+          <input id="audioPath" type="text" placeholder="/path/to/audio.mp3" />
+          <button class="secondary" onclick="addAudio()">Add Audio Track</button>
+        </div>
+        <div class="item">
+          <strong>Text Overlay जोड़ें</strong>
+          <input id="overlayText" type="text" placeholder="Subtitle / Scene Text" />
+          <select id="overlayPos">
+            <option value="bottom">bottom</option>
+            <option value="top">top</option>
+            <option value="center">center</option>
+          </select>
+          <button class="secondary" onclick="addText()">Add Text Overlay</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button onclick="exportMp4()">FFmpeg से वास्तविक MP4 Export करें</button>
+      </div>
+      <div id="exportMsg" class="muted">कोई MP4 एक्सपोर्ट नहीं चला।</div>
+    </section>
+
+    <!-- External AI Modules (Kept NOT CONFIGURED when unavailable; zero fake AI generation) -->
+    <section>
+      <h2 style="margin:0 0 10px;">बाहरी AI मॉड्यूल (उपलब्ध न होने पर NOT CONFIGURED • कोई नकली AI जनरेशन नहीं)</h2>
+      <div id="aiGrid" class="grid-2"></div>
+    </section>
+
+    <!-- Section 18: 18 Sections & Integration Report -->
+    <section class="card">
+      <h2 style="margin:0;">सभी 18 Sections व मॉड्यूल इंटीग्रेशन रिपोर्ट</h2>
+      <pre id="reportBox">लोड हो रहा है...</pre>
+    </section>
+  </main>
+
+  <script>
+    let META = { emotions17: [], cameraAngles: [], sections18: [] };
+    const overrides = {};
+
+    function setOv(id, field, val) {
+      overrides[id] = { ...(overrides[id] || {}), [field]: val };
+    }
+
+    async function refreshState() {
+      const [metaRes, statusRes] = await Promise.all([
+        fetch("/api/studio/meta"),
+        fetch("/api/modules/status", { headers: { "x-module-overrides": JSON.stringify(overrides) } })
+      ]);
+      const metaData = await metaRes.json();
+      const statusData = await statusRes.json();
+      META = metaData;
+
+      const proj = metaData.project || {};
+      const ffBadge = document.getElementById("ffmpegBadge");
+      ffBadge.textContent = statusData.ffmpegAvailable ? "FFMPEG READY" : "FFMPEG MISSING";
+      ffBadge.className = `badge ${statusData.ffmpegAvailable ? "badge-READY" : "badge-ERROR"}`;
+
+      document.getElementById("statusBar").textContent =
+        `प्रोजेक्ट: ${proj.title} | Auto-Save: सक्रिय (${proj.lastAutoSavedAt || ""}) | Stage: ${proj.workflow?.currentStage || ""} | FFmpeg: ${statusData.ffmpegAvailable ? "हाँ" : "नहीं"} | बाहरी AI: NOT CONFIGURED | कोई नकली AI नहीं`;
+
+      if (!document.getElementById("storyTitle").value && proj.title) {
+        document.getElementById("storyTitle").value = proj.title;
+      }
+
+      document.getElementById("bibleSummary").textContent =
+        `Characters: ${(proj.characters || []).length} | Locations: ${(proj.locations || []).length} | Environment: ${proj.environment?.timeOfDay || "day"} / ${proj.environment?.weather || "clear"}`;
+
+      renderScenes(proj.scenes || []);
+      renderTimelineOverview(proj);
+      renderAiCards(statusData.modules || []);
+      document.getElementById("reportBox").textContent = JSON.stringify(statusData, null, 2);
+    }
+
+    async function manualAutoSave() {
+      const res = await fetch("/api/project/autosave", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("workflowMsg").textContent = data.message || "";
+      await refreshState();
+    }
+
+    async function resumeWorkflow() {
+      const res = await fetch("/api/project/resume", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("workflowMsg").textContent = data.message || "";
+      await refreshState();
+    }
+
+    async function runAutoWorkflow() {
+      const res = await fetch("/api/workflow/story-to-movie", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: document.getElementById("storyTitle").value,
+          rawStory: document.getElementById("storyRaw").value,
+          environment: {
+            timeOfDay: document.getElementById("envTime").value || "day",
+            weather: document.getElementById("envWeather").value || "clear",
+            lightingMood: document.getElementById("envLighting").value || "natural"
+          }
+        })
+      });
+      const data = await res.json();
+      document.getElementById("workflowMsg").textContent = data.message || "";
+      await refreshState();
+    }
+
+    async function addChar() {
+      await fetch("/api/story/characters", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("charName").value,
+          appearanceLock: document.getElementById("charAppear").value,
+          wardrobeLock: document.getElementById("charWardrobe").value
+        })
+      });
+      await refreshState();
+    }
+
+    async function addLoc() {
+      await fetch("/api/story/locations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("locName").value,
+          description: document.getElementById("locDesc").value
+        })
+      });
+      await refreshState();
+    }
+
+    function renderScenes(scenes) {
+      document.getElementById("scenesBadge").textContent = `${scenes.length} SCENES`;
+      const box = document.getElementById("scenesContainer");
+      if (!scenes.length) {
+        box.innerHTML = `<div class="muted">अभी कोई सीन नहीं है। ऊपर Story से Movie वर्कफ़्लो चलाएं।</div>`;
+        return;
+      }
+      const emotions = META.emotions17 || ["neutral"];
+      const angles = META.cameraAngles || ["Medium Shot"];
+
+      box.innerHTML = scenes.map(sc => `
+        <div class="item">
+          <div class="top-row">
+            <strong>${sc.heading}</strong>
+            <span class="badge ${sc.status === "FAILED" ? "badge-ERROR" : "badge-READY"}">${sc.status}</span>
+          </div>
+          <div class="muted">पात्र: ${sc.characterName} | स्थान: ${sc.locationName} | Emotion: ${sc.emotion} | Camera: ${sc.cameraAngle}</div>
+          <div><label>Dialogue</label><input id="dlg_${sc.id}" value="${(sc.dialogue || "").replace(/"/g, "&quot;")}" /></div>
+          <div class="grid-2">
+            <div>
+              <label>17 Emotions</label>
+              <select id="emo_${sc.id}">
+                ${emotions.map(e => `<option value="${e}" ${sc.emotion === e ? "selected" : ""}>${e}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label>Camera Angle</label>
+              <select id="cam_${sc.id}">
+                ${angles.map(a => `<option value="${a}" ${sc.cameraAngle === a ? "selected" : ""}>${a}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div><label>Action</label><input id="act_${sc.id}" value="${(sc.action || "").replace(/"/g, "&quot;")}" /></div>
+          <div><label>Background</label><input id="bg_${sc.id}" value="${(sc.background || "").replace(/"/g, "&quot;")}" /></div>
+          <div><label>Voice Direction</label><input id="voc_${sc.id}" value="${(sc.voice?.voiceProfile || "").replace(/"/g, "&quot;")}" /></div>
+          <div class="btn-row">
+            <button class="secondary" onclick="saveScene('${sc.id}')">Scene Save</button>
+            <button class="danger" onclick="failScene('${sc.id}')">Mark Failed</button>
+            <button onclick="retryScene('${sc.id}')">Retry Scene</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveScene(sceneId) {
+      await fetch(`/api/scenes/${sceneId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          dialogue: document.getElementById(`dlg_${sceneId}`).value,
+          emotion: document.getElementById(`emo_${sceneId}`).value,
+          cameraAngle: document.getElementById(`cam_${sceneId}`).value,
+          action: document.getElementById(`act_${sceneId}`).value,
+          background: document.getElementById(`bg_${sceneId}`).value,
+          voice: { voiceProfile: document.getElementById(`voc_${sceneId}`).value }
+        })
+      });
+      await refreshState();
+    }
+
+    async function failScene(sceneId) {
+      await fetch(`/api/scenes/${sceneId}/fail`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reason: "Scene marked failed for retry test" })
+      });
+      await refreshState();
+    }
+
+    async function retryScene(sceneId) {
+      await fetch(`/api/scenes/${sceneId}/retry`, { method: "POST" });
+      await refreshState();
+    }
+
+    function renderTimelineOverview(proj) {
+      const tl = proj.timeline || {};
+      document.getElementById("timelineOverview").textContent =
+        `Assembled Scenes: ${(tl.assembledScenes || []).length} | Video Clips: ${(tl.videoClips || []).length} | Audio Tracks: ${(tl.audioTracks || []).length} | Text Overlays: ${(tl.textOverlays || []).length} | Exports: ${(proj.exports || []).length}`;
+    }
+
+    async function addClip() {
+      await fetch("/api/timeline/clips", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          label: document.getElementById("clipLabel").value,
+          filePath: document.getElementById("clipPath").value
+        })
+      });
+      await refreshState();
+    }
+
+    async function addAudio() {
+      await fetch("/api/timeline/audio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          label: document.getElementById("audioLabel").value,
+          filePath: document.getElementById("audioPath").value
+        })
+      });
+      await refreshState();
+    }
+
+    async function addText() {
+      await fetch("/api/timeline/texts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: document.getElementById("overlayText").value,
+          position: document.getElementById("overlayPos").value
+        })
+      });
+      await refreshState();
+    }
+
+    async function exportMp4() {
+      const res = await fetch("/api/timeline/export-mp4", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("exportMsg").textContent = `[${data.status}] ${data.message}`;
+      await refreshState();
+    }
+
+    function renderAiCards(modules) {
+      const externalIds = ["video_generation", "image_to_video", "image_generation", "hindi_tts"];
+      const map = Object.fromEntries(modules.map(m => [m.moduleId, m]));
+      document.getElementById("aiGrid").innerHTML = externalIds.map(id => {
+        const mod = map[id] || { status: "NOT CONFIGURED", message: "NOT CONFIGURED", hindiLabel: id };
+        const ov = overrides[id] || {};
+        const epVal = ov.endpoint !== undefined ? ov.endpoint : (mod.endpoint || "");
+        return `
+          <div class="card">
+            <div class="top-row">
+              <strong>${mod.hindiLabel}</strong>
+              <span class="badge badge-${mod.status.replace(/\s+/g, "_")}">${mod.status}</span>
+            </div>
+            <div class="muted">${mod.message}</div>
+            <div>
+              <label>External AI Endpoint (खाली = NOT CONFIGURED)</label>
+              <input type="text" value="${epVal}" placeholder="" onchange="setOv('${id}', 'endpoint', this.value)" />
+            </div>
+            <div class="btn-row">
+              <button class="secondary" onclick="testAi('${id}')">Connection Test</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function testAi(id) {
+      await fetch(`/api/modules/${id}/test-connection`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ endpointOverrides: overrides })
+      });
+      await refreshState();
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>
